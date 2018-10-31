@@ -6,8 +6,8 @@ A pointer reads characters one at a time, performing its instruction then moving
 \\/\\/> can only be executed at runtime, it cannot be compiled.
 ## Paradigms
 While \\/\\/> adds many new features, it tries to keep the spirit of simplicity in languages like ><> alive. \\/\\/> does not add any new 'modern' programming concepts such as variables, blocks, etc., nor any of the hundreds of built-in operators that many codegolf languages have. There are only numeric literals, character capturing, and simple stack manipulation functions. The goal of \\/\\/> is to attempt to make code even more interesting to write/watch/understand by encouraging frequent self-overlapping and, in-turn, compactness, by introducing behaviors such as diagonal movement, lane-shifting, wormholes, etc. Most of the features introduced in the language revolve around movement behaviors, rather than simply useful data manipulation.
-\/\/> tries to split number-based input/output and character-based input/output as much as possible. Separate quotes for numbers, separate input/output instructions for numbers, etc.
-\/\/> also adds a stack-based register instead of a single-item register, but introduces no additional operators on the register besides just pushing/popping.
+\\/\\/> tries to split number-based input/output and character-based input/output as much as possible. Separate quotes for numbers, separate input/output instructions for numbers, etc.
+\\/\\/> also adds a stack-based register instead of a single-item register, but introduces no additional operators on the register besides just pushing/popping.
 
 
 # Structure
@@ -230,7 +230,7 @@ l	Floor: pops x off stack, pushes floor(x) back onto stack.
 '	Toggle decimal string mode. Numbers after this instruction are parsed as decimals. Movement instructions are ignored but walls are not.
 See "Parsing numbers" for more detail.
 # Parsing numbers
-When handling sets of data, \/\/> has to parse the items in the set. (in other words, a string of characters, perhaps in a buffer. For the remainder of this section, "item" will refer to a text character and "set" refers to the string of these characters, but to prevent conflicts with the existing 'character' concept, item and set will be used instead).
+When handling sets of data, \\/\\/> has to parse the items in the set. (in other words, a string of characters, perhaps in a buffer. For the remainder of this section, "item" will refer to a text character and "set" refers to the string of these characters, but to prevent conflicts with the existing 'character' concept, item and set will be used instead).
 Many instructions are split between character and number parsing. In both cases, when handling either characters or numbers, parsing starts at the beginning of the set and pulls data out from the beginning causing later data to shift down into its place, so that characters at the beginning of the line are the first ones returned (similar to a queue, but in reverse).
 Character parsing is as expected, for each individual item in a list, its utf-8 character code is returned.
 Instructions that parse numbers use a specific method:
@@ -254,7 +254,7 @@ In more layman's terms, in number parsing mode if a set of characters looks like
 "=2a.3 - -34+1.1b" will be parsed as [=,2,a,0.3,-,-34,+,1.1,b]
 
 # Stacks and memory
-\/\/> is stack-based. All information is pushed to/popped from a main stack, and most memory operations run off this stack. But there is not just one stack, there is also a stack-based register and support for nested stacks.
+\\/\\/> is stack-based. All information is pushed to/popped from a main stack, and most memory operations run off this stack. But there is not just one stack, there is also a stack-based register and support for nested stacks.
 ## Main stack
 :	Duplicate the top value on the stack.
 ~	Remove the top value on the stack.
@@ -273,7 +273,7 @@ A new register will be created/destroyed when opening/closing new stacks. No val
 ## Register
 p	Pops x off the stack, pushes it to the top of the register.
 q	Pops x off the register, pushes it to the top of the stack. If the register is empty, it will push -1 instead.
-Unlike a normal "register," \/\/>'s register acts as an entirely separate stack. You can push as many values as you want to the register with successive p calls, and pull them back down with successive q calls.
+Unlike a normal "register," \\/\\/>'s register acts as an entirely separate stack. You can push as many values as you want to the register with successive p calls, and pull them back down with successive q calls.
 # Input/output
 All input/output instructions are split into numeric and character versions. Normal input as a buffer is sent either as the first parameter in a terminal, or by piping it into the command. Input can also be sent after a blocking-read, which interprets characters sent through stdin.
 All input/output uses UTF-8
@@ -306,7 +306,7 @@ s	Set: pops y, x, and v off the stack, then sets the value at (x,y) on the board
 ## Misc
 ;	Stops the program.
 # Edge cases
-\/\/> is very error-lenient, for every instruction that pops from the stack, if the stack is empty it will return a 0. Popping from other stacks/buffers may be different, for instance i/j will return -1 from an empty input buffer, q will return -1 from an empty register, etc.
+\\/\\/> is very error-lenient, for every instruction that pops from the stack, if the stack is empty it will return a 0. Popping from other stacks/buffers may be different, for instance i/j will return -1 from an empty input buffer, q will return -1 from an empty register, etc.
 Any instructions interpreting popped values as coordinates will floor fractions and generally modulo the value into a positive number.
 Any instructions expecting an integer from a popped value will floor the value
 If a teleport happens to land the pointer on an empty line and tries traveling horizontally, it will wrap downward to the next line, starting at the beginning of the line if going right or the end of the line if going left. This is to prevent an infinite instructionless loop.
@@ -329,17 +329,17 @@ The core loop of each step of the program consists of 2 events: execute and move
 * To get a -1 on the stack, if the register is empty the q instruction will push a -1
 # Test cases/example programs
 Simple Hello World programs
-
+```
 "hello world"mx
 uh?!;
-
+```
 prints "hello world"
-
+```
 \/\/>*"ello world"mx
 c.8d         ouh?!;o
-
+```
 prints "hello world"
-
+```
 #&"olw"
   "~  o
 @~;d r u
@@ -347,18 +347,18 @@ prints "hello world"
 ?
  !
 /!&*pp:qq &o
-
+```
 prints "hello world"
-
+```
 "m00guuuuuuu|;
-
+```
 quine: outputs its own source code, '"m00guuuuuuu|;'
-
+```
 0p84*}x{2[$:@9a*)?-+]q!
 \q:p?y  >i:0(?o:{:}%2(?
 h ?!;4.o~m~u
 \~q1+2%p^
-
+```
 A program complying to this codegolf challenge, which takes input and causes 'a' characters to replicate capslock (it's slightly incorrect)
 # Reference sheet
 >v<^	Pointers: sets pointer direction to right, down, left, and up respectively.
