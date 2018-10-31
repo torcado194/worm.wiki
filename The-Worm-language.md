@@ -5,7 +5,7 @@ A pointer reads characters one at a time, performing its instruction then moving
 \\/\\/>  is stack-based; all memory is stored on and instructions performed on a stack. It also supports multiple stacks, and a second stack register.
 \\/\\/> can only be executed at runtime, it cannot be compiled.
 ## Paradigms
-While \\/\\/> adds many new features, it tries to keep the spirit of simplicity in languages like ><> alive. \/\/> does not add any new 'modern' programming concepts such as variables, blocks, etc., nor any of the hundreds of built-in operators that many codegolf languages have. There are only numeric literals, character capturing, and simple stack manipulation functions. The goal of \/\/> is to attempt to make code even more interesting to write/watch/understand by encouraging frequent self-overlapping and, in-turn, compactness, by introducing behaviors such as diagonal movement, lane-shifting, wormholes, etc. Most of the features introduced in the language revolve around movement behaviors, rather than simply useful data manipulation.
+While \\/\\/> adds many new features, it tries to keep the spirit of simplicity in languages like ><> alive. \\/\\/> does not add any new 'modern' programming concepts such as variables, blocks, etc., nor any of the hundreds of built-in operators that many codegolf languages have. There are only numeric literals, character capturing, and simple stack manipulation functions. The goal of \\/\\/> is to attempt to make code even more interesting to write/watch/understand by encouraging frequent self-overlapping and, in-turn, compactness, by introducing behaviors such as diagonal movement, lane-shifting, wormholes, etc. Most of the features introduced in the language revolve around movement behaviors, rather than simply useful data manipulation.
 \/\/> tries to split number-based input/output and character-based input/output as much as possible. Separate quotes for numbers, separate input/output instructions for numbers, etc.
 \/\/> also adds a stack-based register instead of a single-item register, but introduces no additional operators on the register besides just pushing/popping.
 
@@ -152,12 +152,14 @@ If the chosen location still lands on an edge, handle it as normal with the curr
 ## Edges
 Edges determine how the pointer wraps (or bounces, see the next section) when reaching the end of the board. Edges exist everywhere a character does not.
 For example, here are the edges for this board:
+```
 ••••••••
 •\/\/>x••••
 •01 a v  !•
 •b;!•••••••
 • !x  < •
 •••••••••
+```
 (these extend infinitely in all directions)
 By default, code execution wraps around the edges of the board. When the pointer hits a blue character in this example, it will teleport to the other end in the same direction it is moving. The light-blue characters on the third line are ignored in this case when moving vertically, but not horizontally. If there is any separation between edges (any character (including space) exists between two empty characters) only the furthest edge grouping in that direction is acknowledged.
 For instance, if the pointer is moving down at the 8th character, 2nd line (just to the left of the far right !), the bottom 3 edges count as the furthest edge group in that direction, meaning the pointer will immediately wrap to the top-most edge group (effectively staying in one place).
