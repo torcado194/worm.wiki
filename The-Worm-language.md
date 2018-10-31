@@ -1,11 +1,11 @@
-\/\/> (pronounced /wɜrm/) is a stack-based, two-dimensional esoteric programming language. It builds upon many of the ideas of ><> and similar languages.
+\\/\\/> (pronounced /wɜrm/) is a stack-based, two-dimensional esoteric programming language. It builds upon many of the ideas of ><> and similar languages.
 # Basics
 Code is composed of single character instructions arranged in 2d space.
 A pointer reads characters one at a time, performing its instruction then moving to the next character, but not necessarily from left to right.
-\/\/>  is stack-based; all memory is stored on and instructions performed on a stack. It also supports multiple stacks, and a second stack register.
-\/\/> can only be executed at runtime, it cannot be compiled.
+\\/\\/>  is stack-based; all memory is stored on and instructions performed on a stack. It also supports multiple stacks, and a second stack register.
+\\/\\/> can only be executed at runtime, it cannot be compiled.
 ## Paradigms
-While \/\/> adds many new features, it tries to keep the spirit of simplicity in languages like ><> alive. \/\/> does not add any new 'modern' programming concepts such as variables, blocks, etc., nor any of the hundreds of built-in operators that many codegolf languages have. There are only numeric literals, character capturing, and simple stack manipulation functions. The goal of \/\/> is to attempt to make code even more interesting to write/watch/understand by encouraging frequent self-overlapping and, in-turn, compactness, by introducing behaviors such as diagonal movement, lane-shifting, wormholes, etc. Most of the features introduced in the language revolve around movement behaviors, rather than simply useful data manipulation.
+While \\/\\/> adds many new features, it tries to keep the spirit of simplicity in languages like ><> alive. \/\/> does not add any new 'modern' programming concepts such as variables, blocks, etc., nor any of the hundreds of built-in operators that many codegolf languages have. There are only numeric literals, character capturing, and simple stack manipulation functions. The goal of \/\/> is to attempt to make code even more interesting to write/watch/understand by encouraging frequent self-overlapping and, in-turn, compactness, by introducing behaviors such as diagonal movement, lane-shifting, wormholes, etc. Most of the features introduced in the language revolve around movement behaviors, rather than simply useful data manipulation.
 \/\/> tries to split number-based input/output and character-based input/output as much as possible. Separate quotes for numbers, separate input/output instructions for numbers, etc.
 \/\/> also adds a stack-based register instead of a single-item register, but introduces no additional operators on the register besides just pushing/popping.
 
