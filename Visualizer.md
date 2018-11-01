@@ -9,6 +9,7 @@ From left to right the controls are:
 **`∙`**: full step. Execute and move.  
 **`►`**: play: run the program automatically  
 > this will bring up a speed-control to the left. By pressing Up or Down you can increase or decrease the delay between steps.  
+
 **`■`**: stop: resets the program back to the start (mot implemented yet)  
 
 ![visualizer reference](https://raw.githubusercontent.com/torcado194/worm/master/images/visualizer.png)
