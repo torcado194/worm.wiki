@@ -1,3 +1,7 @@
+(If you want to read a google-docs version of this wiki, [click here](https://docs.google.com/document/d/1FUP1rvF_6mniBbLVScNfOx2Eupkbk8AF79CHgL2sBfs/edit#))
+
+----
+
 \\/\\/> (pronounced /wɜrm/) is a stack-based, two-dimensional esoteric programming language. It builds upon many of the ideas of ><> and similar languages.
 
 # Basics
