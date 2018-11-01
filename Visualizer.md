@@ -12,6 +12,7 @@ From left to right the controls are:
 
 **`■`**: stop: resets the program back to the start (mot implemented yet)  
 
+
 ![visualizer reference](https://raw.githubusercontent.com/torcado194/worm/master/images/visualizer.png)
 
 ## Visual features
