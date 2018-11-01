@@ -2,7 +2,7 @@
 
 ----
 
-\\/\\/> (pronounced /wɜrm/) is a stack-based, two-dimensional esoteric programming language. It builds upon many of the ideas of ><> and similar languages.
+**\\/\\/>** (pronounced /wɜrm/) is a stack-based, two-dimensional esoteric programming language. It builds upon many of the ideas of ><> and similar languages.
 
 # Basics
 
