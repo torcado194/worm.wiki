@@ -139,6 +139,7 @@ Direction can change based on certain instructions.
 >     a
 >      a
 > ```
+
 **`#`**	Toggles "Wall Mode": See the Wall Mode section for more information.
 
 **`k`**	Random: Sets direction to a new random direction, based on current angle:  
@@ -157,6 +158,7 @@ Direction can change based on certain instructions.
 > >>o
 >   v
 > ```
+
 **`` ` ``**	Teleport: pops y then x off the stack, then teleports the pointer to (x,y), retaining direction.  
 > The instruction at that location will be executed.  
 > If trying to teleport outside of the board, a new position will be chosen by calculating the max width and height of the board, then setting x to (x % width) and y to (y % height)  
