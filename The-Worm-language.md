@@ -48,6 +48,7 @@ Direction can change based on certain instructions.
 >From Down-Right, set to Up-Left  
 >From Up-Left, set to Down-Right  
 >From Down-Left or Up-Right, ignore  
+
 **`\`**	Reflects across the y = x axis:  
 >--cardinal--  
 >From Right, set to Down  
@@ -58,6 +59,7 @@ Direction can change based on certain instructions.
 >From Up-Right, set to Down-Left  
 >From Down-Left, set to Up-Right  
 >From Down-Right or Up-Left, ignore  
+
 **`|`**	Reflects horizontally:  
 >--cardinal--  
 >From Right, set to Left  
@@ -68,6 +70,7 @@ Direction can change based on certain instructions.
 >From Down-Left, set to Down-Right  
 >From Up-Left, set to Up-Right  
 >From Up-Right, set to Up-Left  
+
 **`_`**	Reflects vertically:
 >--cardinal--  
 >From Up, bounce Down  
@@ -84,90 +87,90 @@ Direction can change based on certain instructions.
 >x shifts pointer 45° clockwise  
 >y shifts pointer 45° counterclockwise  
 >Successive lane shift instructions shift the cursor according to the relative direction between the two instruction on the board, but retain the original travel direction.  
+> ---examples---  
+> right:  
+> ```
+> >>>x>>>
+> >>>y>>>
+> ```
+> left:  
+> ```
+> <<<y<<<
+> <<<x<<<
+> ```
+> down:  
+> ```
+> vv
+> vv
+> yx
+> vv
+> vv
+> ```
+> diagonal down-left:  
+> ```
+>     ba
+>    ba
+>   yx
+>  ab
+> ab
+> ```
+> (the "b" path travels one cell down after hitting "y", the "a" path goes one cell left after hitting "x", which causes y to be hit again. traveling from x to y tells y that the current direction is "Left" because the y is to the left of the x, which shifts the pointer down-left one tile. since the original direction was down-left, the pointer continues to go down-left)  
+> ```
+>      b
+>     ba
+>    ya
+>   ax
+>  ab
+>  b
+> ```
+> (similarly for this instance. x is hit immediately after y)  
+> ```
+> aabx
+>  x  x
+>  x  x
+>   xx
+> ```
+> (this creates an infinite loop. each x jumps to the next in a clockwise fashion. once reaching the last x, it jumps to the b and continues right since that was the starting direction. the a's are only hit once at the start.)  
 
----examples---
-right:
-```
->>>x>>>
->>>y>>>
-```
-left:
-```
-<<<y<<<
-<<<x<<<
-```
-down:
-```
-vv
-vv
-yx
-vv
-vv
-```
-diagonal down-left:
-```
-    ba
-   ba
-  yx
- ab
-ab
-```
-(the "b" path travels one cell down after hitting "y", the "a" path goes one cell left after hitting "x", which causes y to be hit again. traveling from x to y tells y that the current direction is "Left" because the y is to the left of the x, which shifts the pointer down-left one tile. since the original direction was down-left, the pointer continues to go down-left)
-```
-     b
-    ba
-   ya
-  ax
- ab
- b
-```
-(similarly for this instance. x is hit immediately after y)
-```
-aabx
- x  x
- x  x
-  xx
-```
-(this creates an infinite loop. each x jumps to the next in a clockwise fashion. once reaching the last x, it jumps to the b and continues right since that was the starting direction. the a's are only hit once at the start.)
+**`&`**	Rotate: Rotates the pointer angle by 45° clockwise.
+> ---example---  
+> ```
+> aaa&
+>     a
+>      a
+> ```
+**`#`**	Toggles "Wall Mode": See the Wall Mode section for more information.
 
-&	Rotate: Rotates the pointer angle by 45° clockwise.
----example---
-aaa&
-    a
-     a
-
-#	Toggles "Wall Mode": See the Wall Mode section for more information.
-
-k	Random: Sets direction to a new random direction, based on current angle:
-If moving cardinally, choose Right, Down, Left, or Up equally.
-If moving diagonally, choose Down-Right, Down-Left, Up-Left, or Up-Right equally.
+**`k`**	Random: Sets direction to a new random direction, based on current angle:  
+> If moving cardinally, choose Right, Down, Left, or Up equally.  
+> If moving diagonally, choose Down-Right, Down-Left, Up-Left, or Up-Right equally.  
 
 ## Movement instructions
-o	Wormhole: teleports pointer to another wormhole, retaining direction
-The wormhole looks for the next closest wormhole on the board, in terms of taxi-distance (a wormhole (2,2) away is as close to one (4,0) away. add the absolute value of the x/y differences to find the taxi-distance).
-In the case of a distance conflict, the earliest wormhole (closest to (0,0), earliest character index) is chosen.
-If only one wormhole is present, the pointer is teleported to (0,0).
+**`o`**	Wormhole: teleports pointer to another wormhole, retaining direction  
+> The wormhole looks for the next closest wormhole on the board, in terms of taxi-distance (a wormhole (2,2) away is as close to one (4,0) away. add the absolute value of the x/y differences to find the taxi-distance).  
+> In the case of a distance conflict, the earliest wormhole (closest to (0,0), earliest character index) is chosen.  
+> If only one wormhole is present, the pointer is teleported to (0,0).  
+> ---example---  
+> ```
+> o>>> v
+>      o
+> >>o
+>   v
+> ```
+**`` ` ``**	Teleport: pops y then x off the stack, then teleports the pointer to (x,y), retaining direction.  
+> The instruction at that location will be executed.  
+> If trying to teleport outside of the board, a new position will be chosen by calculating the max width and height of the board, then setting x to (x % width) and y to (y % height)  
+> If the chosen location still lands on an edge, handle it as normal with the current travel direction.  
 
----example---
+**`!`**	Jump: skip the next instruction.
 
-o>>> v
-     o
->>o
-  v
+**`?`**	Conditional jump: pops x off stack, if x is 0 skip the next instruction, otherwise continue as normal.
 
-`	Teleport: pops y then x off the stack, then teleports the pointer to (x,y), retaining direction.
-The instruction at that location will be executed.
-If trying to teleport outside of the board, a new position will be chosen by calculating the max width and height of the board, then setting x to (x % width) and y to (y % height)
-If the chosen location still lands on an edge, handle it as normal with the current travel direction.
+**`.`**	Variable jump: pops x off the stack, skip the next x instructions. negative values are ignored (count as 0), fractions are floored. Generally, this should simply run the Move event x times in succession, so that the cursor visually jumps if visualizing, and so that edges/walls/etc. are handled one step at a time instead of handling the place the cursor would have landed if it jumped instantly.
 
-!	Jump: skip the next instruction.
-
-?	Conditional jump: pops x off stack, if x is 0 skip the next instruction, otherwise continue as normal.
-
-.	Variable jump: pops x off the stack, skip the next x instructions. negative values are ignored (count as 0), fractions are floored. Generally, this should simply run the Move event x times in succession, so that the cursor visually jumps if visualizing, and so that edges/walls/etc. are handled one step at a time instead of handling the place the cursor would have landed if it jumped instantly.
 ## Edges
-Edges determine how the pointer wraps (or bounces, see the next section) when reaching the end of the board. Edges exist everywhere a character does not.
-For example, here are the edges for this board:
+Edges determine how the pointer wraps (or bounces, see the next section) when reaching the end of the board. Edges exist everywhere a character does not.  
+For example, here are the edges for this board:  
 ```
 ••••••••
 •\/\/>x••••
@@ -176,28 +179,31 @@ For example, here are the edges for this board:
 • !x  < •
 •••••••••
 ```
-(these extend infinitely in all directions)
-By default, code execution wraps around the edges of the board. When the pointer hits a blue character in this example, it will teleport to the other end in the same direction it is moving. The light-blue characters on the third line are ignored in this case when moving vertically, but not horizontally. If there is any separation between edges (any character (including space) exists between two empty characters) only the furthest edge grouping in that direction is acknowledged.
-For instance, if the pointer is moving down at the 8th character, 2nd line (just to the left of the far right !), the bottom 3 edges count as the furthest edge group in that direction, meaning the pointer will immediately wrap to the top-most edge group (effectively staying in one place).
-Also note the bottom-right corner. The space character will still count as part of the board, meaning the edges form around that character even if it's not visible in the editor.
-One example for the significance of this staggered right edge is the ! on the 3rd line. If hitting that from the left, the pointer will jump the first character b and hit the next character ; immediately. 
+(these extend infinitely in all directions)  
+By default, code execution wraps around the edges of the board. When the pointer hits a blue character in this example, it will teleport to the other end in the same direction it is moving. The light-blue characters on the third line are ignored in this case when moving vertically, but not horizontally. If there is any separation between edges (any character (including space) exists between two empty characters) only the furthest edge grouping in that direction is acknowledged.  
+For instance, if the pointer is moving down at the 8th character, 2nd line (just to the left of the far right !), the bottom 3 edges count as the furthest edge group in that direction, meaning the pointer will immediately wrap to the top-most edge group (effectively staying in one place).  
+Also note the bottom-right corner. The space character will still count as part of the board, meaning the edges form around that character even if it's not visible in the editor.  
+One example for the significance of this staggered right edge is the ! on the 3rd line. If hitting that from the left, the pointer will jump the first character b and hit the next character ; immediately.  
 
-Here is an exhaustive list of responses for the pointer landing on an edge:
-When moving horizontally, landing on an edge at (x,y) will place the pointer at (x % w) where w is the number of characters in the current line. Basically placing the pointer at the start of the current line when moving right, and at the end of the current line when moving left.
-When moving vertically, landing on an edge at (x,y) will place the pointer at (y % h) where h is the number of characters in the current column. Basically placing the pointer at the top of the current column when moving down, and at the bottom of the current line when moving up.
-When moving diagonally, if the pointer will land on the edge, instead first move the pointer in the cardinal direction relatively counter-clockwise, check for an edge and handle according to the above methods, then move the pointer in the cardinal direction relatively clockwise of the original angle and handle an edge according to the above methods. For example, if moving Down-Right and landing on an edge where there are only edges to the right of the cursor but not below, the cursor will move right, wrap to the start of the line, then move down.
-It is important to note that non-furthest edges are ignored when wrapping (shown in light-blue in the above example). The two cardinal direction edge cases handle this by definition, because x or y will always be less than w or h if the edge it is landing on is not at the start/end of that row or column. So an interpreter with this logic will work, but conceptually this edge should be ignored completely when wrapping.
+Here is an exhaustive list of responses for the pointer landing on an edge:  
+> When moving horizontally, landing on an edge at (x,y) will place the pointer at (x % w) where w is the number of characters in the current line. Basically placing the pointer at the start of the current line when moving right, and at the end of the current line when moving left.  
+> When moving vertically, landing on an edge at (x,y) will place the pointer at (y % h) where h is the number of characters in the current column. Basically placing the pointer at the top of the current column when moving down, and at the bottom of the current line when moving up.  
+> When moving diagonally, if the pointer will land on the edge, instead first move the pointer in the cardinal direction relatively counter-clockwise, check for an edge and handle according to the above methods, then move the pointer in the cardinal direction relatively clockwise of the original angle and handle an edge according to the above methods. For example, if moving Down-Right and landing on an edge where there are only edges to the right of the cursor but not below, the cursor will move right, wrap to the start of the line, then move down.
+
+It is important to note that non-furthest edges are ignored when wrapping (shown in light-blue in the above example). The two cardinal direction edge cases handle this by definition, because x or y will always be less than w or h if the edge it is landing on is not at the start/end of that row or column. So an interpreter with this logic will work, but conceptually this edge should be ignored completely when wrapping.  
+
 ## Wall mode
-In wall mode, edges no longer wrap the cursor, instead they act as walls.
-Walls behave differently based on the cursor angle:
-When moving cardinally, hitting a wall will cause the pointer to turn 90° clockwise and continue along the edge.
-When moving diagonally, walls reflect the pointer almost like a mirror. Diagonal movement in wall mode acts as follows:
-The pointer checks for a wall at the next cell it will move to, which is always 1 horizontal and 1 vertical cell away from its current location.
-If the pointer will land on a wall, it prioritizes clockwise rotation and checks the cell adjacent to the wall in that direction. For example, if moving Up-Right into a wall, it will check the cell below that wall (135° degrees relative to the current angle, away from the detected wall). If it finds one the new direction will be Up-Left, otherwise it will be Down-Right. If the next target location happens to be a wall, it will run the function again in this direction.
-\# toggles wall mode
+In wall mode, edges no longer wrap the cursor, instead they act as walls.  
+Walls behave differently based on the cursor angle:  
+When moving cardinally, hitting a wall will cause the pointer to turn 90° clockwise and continue along the edge.  
+When moving diagonally, walls reflect the pointer almost like a mirror. Diagonal movement in wall mode acts as follows:  
+> The pointer checks for a wall at the next cell it will move to, which is always 1 horizontal and 1 vertical cell away from its current location.  
+> If the pointer will land on a wall, it prioritizes clockwise rotation and checks the cell adjacent to the wall in that direction. For example, if moving Up-Right into a wall, it will check the cell below that wall (135° degrees relative to the current angle, away from the detected wall). If it finds one the new direction will be Up-Left, otherwise it will be Down-Right. If the next target location happens to be a wall, it will run the function again in this direction.
 
+**`#`** toggles wall mode
 ---examples---
 cardinal movement:
+```
 ••••••••
 •aaaaaa••
 •a    a<•
@@ -205,9 +211,11 @@ cardinal movement:
 •^^••••••
 •^^^^^^•
 ••••••••
+```
 The a's represent the path taken by the pointer as it hits walls and turns clockwise.
 
 diagonal movement:
+```
 ••••••••
 •a   a ••
 • a a a •
@@ -215,18 +223,22 @@ diagonal movement:
 •^^••••••
 •^^^^^^•
 ••••••••
+```
 A path going Down-Right from (0,0). hitting a flat edge reflects across that axis, hitting a corner reflects across both axis.
-
+```
 •••••
 •   ••••
 •  a   •
 • a b  •
 •a c •••
 • c  •
-Starts at the bottom left a traveling Up-Right. The pointer hits a corner at the top, and prioritises turning clockwise. It then travels Down-Right until hitting the lower corner, prioritising clockwise rotation again and ending up traveling Down-Left.
----edge cases---
-Currently, hitting a mirror pointing into a wall (for instance, hitting a / from the left on the top row) will cause the pointer to turn and continue as if the mirror were not there. This may change.
+```
+Starts at the bottom left a traveling Up-Right. The pointer hits a corner at the top, and prioritises turning clockwise. It then travels Down-Right until hitting the lower corner, prioritising clockwise rotation again and ending up traveling Down-Left.  
+---edge cases---  
+Currently, hitting a mirror pointing into a wall (for instance, hitting a / from the left on the top row) will cause the pointer to turn and continue as if the mirror were not there. This may change.  
+
 # Literals and Operators
+
 ## Literals
 0-9
 a-f	pushes corresponding hexadecimal value onto stack (a pushes 10, f pushes 15).
