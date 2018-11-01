@@ -291,24 +291,24 @@ In more layman's terms, in number parsing mode if a set of characters looks like
 \\/\\/> is stack-based. All information is pushed to/popped from a main stack, and most memory operations run off this stack. But there is not just one stack, there is also a stack-based register and support for nested stacks.  
 
 ## Main stack
-**`:`**	Duplicate the top value on the stack.
-**`~`**	Remove the top value on the stack.
-**`$`**	Swap the top two values on the stack.
-**`@`**	Rotate the top three values on the stack to the right. The rightmost value wraps to the end. For example, a stack of [1,2,3,4] turns into [1,4,2,3]
-**`}`**	Shift the entire stack to the right. The rightmost value wraps to the end.
-**`{`**	Shift the entire stack to the left. The leftmost value wraps to the start.
-**`m`**	Mirror: reverses the entire stack.
-**`h`**	Height: pushes the height (size, number of items) of the stack onto the stack
+**`:`**	Duplicate the top value on the stack.  
+**`~`**	Remove the top value on the stack.  
+**`$`**	Swap the top two values on the stack.  
+**`@`**	Rotate the top three values on the stack to the right. The rightmost value wraps to the end. For example, a stack of [1,2,3,4] turns into [1,4,2,3]  
+**`}`**	Shift the entire stack to the right. The rightmost value wraps to the end.  
+**`{`**	Shift the entire stack to the left. The leftmost value wraps to the start.  
+**`m`**	Mirror: reverses the entire stack.  
+**`h`**	Height: pushes the height (size, number of items) of the stack onto the stack  
 
 ## Nested stacks
-**`[`**	Pops x off the stack, creates a new stack and moves x values from the old stack into it.
+**`[`**	Pops x off the stack, creates a new stack and moves x values from the old stack into it.  
 **`]`**	Closes the current stack, moving all its values to the top of the lower one. If the current stack is the main stack this clears all values, emptying the stack.  
 > Use this to create isolated stack environments to manipulate sections of the main stack. For example:  
 > 12345 3[m]; will start the main stack at [1,2,3,4,5] then the nested stack will pull the top 3 values, reverse them, then push them back on the stack, resulting in [1,2,5,4,3]  
 > A new register will be created/destroyed when opening/closing new stacks. No values will be passed between registers.  
 
 ## Register
-**`p`**	Pops x off the stack, pushes it to the top of the register.
+**`p`**	Pops x off the stack, pushes it to the top of the register.  
 **`q`**	Pops x off the register, pushes it to the top of the stack. If the register is empty, it will push -1 instead.  
 > Unlike a normal "register," \\/\\/>'s register acts as an entirely separate stack. You can push as many values as you want to the register with successive p calls, and pull them back down with successive q calls.
 
@@ -318,8 +318,8 @@ All input/output instructions are split into numeric and character versions. Nor
 All input/output uses UTF-8
 
 ## Normal input
-**`i`**	Character input: pulls a character from the input buffer onto the stack. If no more input is present, returns -1.
-**`j`**	Decimal input: pulls a number from the input buffer onto the stack. If no more input is present, returns -1. Characters in the input buffer are passed as normal, except . and space. Space is ignored except as a delimiter for numbers, and . acts as a decimal point in floats. adjacent numbers separated by characters or space count as a single item.  
+**`i`**	Character input: pulls a character from the input buffer onto the stack. If no more input is present, returns -1.  
+**`j`**	Decimal input: pulls a number from the input buffer onto the stack. If no more input is present, returns -1. Characters in the input buffer are passed as normal, except . and space. Space is ignored except as a delimiter for numbers, and . acts as a decimal point in floats. adjacent numbers separated by characters or space count as a single item.    
 > See "Parsing numbers" for more detail.
 
 For the most part you can think of the input buffer being sent immediately on load. For example, running worm.js code.worm "word23a5.67 5b" will send "word23a5.67 5b" as the starting input buffer.  
@@ -327,11 +327,11 @@ The number/character parsing happens during the i/j instruction. Calling i for e
 Calling j will parse numbers and place them in the stack (See "Parsing numbers" for more detail).  
 
 ## Normal output
-**`u`**	Character output: pops x off the stack and writes it to stdout as a utf-8 character. ([97] sends an "a" to the output).
-**`n`**	Decimal (number) output: pops x off the stack and writes it to stdout as a number. ([5.23] sends 4 characters to the output, "5", ".", "2", and "3").
+**`u`**	Character output: pops x off the stack and writes it to stdout as a utf-8 character. ([97] sends an "a" to the output).  
+**`n`**	Decimal (number) output: pops x off the stack and writes it to stdout as a number. ([5.23] sends 4 characters to the output, "5", ".", "2", and "3").  
 
 ## Blocking input read
-**`r`**	Character read: halts program execution and waits for a single character sent to stdin. This will send any (normal utf-8 character) input immediately to the stack and resume execution.
+**`r`**	Character read: halts program execution and waits for a single character sent to stdin. This will send any (normal utf-8 character) input immediately to the stack and resume execution.  
 **`t`**	Integer read: halts program execution and waits for a number to be entered and sent to stdin. This will not send input immediately, it will wait until a newline is sent and parse the whole line as a number in the same manner as j or ''. (integer is a dumb name I just wanted a moniker for the t command. It can still read floats).  
 > See "Parsing numbers" for more detail.
 
@@ -345,8 +345,8 @@ In the case where other characters are sent after the blocking t instruction, th
 One of the main reasons why this language cannot be compiled is because the code can modify itself at runtime.  
 
 ## Meta
-**`g`**	Get: pops y then x off the stack, then pushes the value at (x,y) on the board. Accessing a cell outside the board's boundaries pushes a -1, and empty cells (spaces) push 32.
-**`s`**	Set: pops y, x, and v off the stack, then sets the value at (x,y) on the board to v. Both 0 and 32 place a space on the board. Negative x and y values are ignored. Any negative v value deletes the cell from the board and creates new boundaries. (subject to change)
+**`g`**	Get: pops y then x off the stack, then pushes the value at (x,y) on the board. Accessing a cell outside the board's boundaries pushes a -1, and empty cells (spaces) push 32.  
+**`s`**	Set: pops y, x, and v off the stack, then sets the value at (x,y) on the board to v. Both 0 and 32 place a space on the board. Negative x and y values are ignored. Any negative v value deletes the cell from the board and creates new boundaries. (subject to change)  
 
 # Everything else
 
