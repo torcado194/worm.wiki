@@ -1,117 +1,133 @@
 \\/\\/> (pronounced /wɜrm/) is a stack-based, two-dimensional esoteric programming language. It builds upon many of the ideas of ><> and similar languages.
+
 # Basics
-Code is composed of single character instructions arranged in 2d space.
-A pointer reads characters one at a time, performing its instruction then moving to the next character, but not necessarily from left to right.
-\\/\\/>  is stack-based; all memory is stored on and instructions performed on a stack. It also supports multiple stacks, and a second stack register.
-\\/\\/> can only be executed at runtime, it cannot be compiled.
+
+Code is composed of single character instructions arranged in 2d space.  
+A pointer reads characters one at a time, performing its instruction then moving to the next character, but not necessarily from left to right.  
+\\/\\/>  is stack-based; all memory is stored on and instructions performed on a stack. It also supports multiple stacks, and a second stack register.  
+\\/\\/> can only be executed at runtime, it cannot be compiled.  
+
 ## Paradigms
-While \\/\\/> adds many new features, it tries to keep the spirit of simplicity in languages like ><> alive. \\/\\/> does not add any new 'modern' programming concepts such as variables, blocks, etc., nor any of the hundreds of built-in operators that many codegolf languages have. There are only numeric literals, character capturing, and simple stack manipulation functions. The goal of \\/\\/> is to attempt to make code even more interesting to write/watch/understand by encouraging frequent self-overlapping and, in-turn, compactness, by introducing behaviors such as diagonal movement, lane-shifting, wormholes, etc. Most of the features introduced in the language revolve around movement behaviors, rather than simply useful data manipulation.
-\\/\\/> tries to split number-based input/output and character-based input/output as much as possible. Separate quotes for numbers, separate input/output instructions for numbers, etc.
+
+While \\/\\/> adds many new features, it tries to keep the spirit of simplicity in languages like ><> alive. \\/\\/> does not add any new 'modern' programming concepts such as variables, blocks, etc., nor any of the hundreds of built-in operators that many codegolf languages have. There are only numeric literals, character capturing, and simple stack manipulation functions. The goal of \\/\\/> is to attempt to make code even more interesting to write/watch/understand by encouraging frequent self-overlapping and, in-turn, compactness, by introducing behaviors such as diagonal movement, lane-shifting, wormholes, etc. Most of the features introduced in the language revolve around movement behaviors, rather than simply useful data manipulation.  
+\\/\\/> tries to split number-based input/output and character-based input/output as much as possible. Separate quotes for numbers, separate input/output instructions for numbers, etc.  
 \\/\\/> also adds a stack-based register instead of a single-item register, but introduces no additional operators on the register besides just pushing/popping.
 
-
 # Structure
+
 The board refers to the entire program: the 2d arrangement of single character instructions. These single characters on the board are called cells. The layout seen by the language is visually identical to the layout of the characters.
 The edges of the board are significant to how the code is executed. The edges of the top, left, and bottom of the board are always linear, but the right edge staggers based on the length of each line. 
 See the Edges section under Movement for more information.
+
 # Movement
-A pointer travels from one character to the next depending on its current movement direction and movement angle. 
-"direction" will refer to "pointer movement direction" and "angle" for "pointer movement angle" for this documentation.
-The pointer can be moving in one of 8 directions: Right, Down, Left, Up, Down-Right, Down-Left, Up-Left, and Up-Right.
-Direction refers to any of these 8 options.
-Angle refers to one of two options: cardinal or diagonal.
-A single instruction determines whether the pointer will run diagonally or cardinally.
-Direction can change based on certain instructions.
+
+A pointer travels from one character to the next depending on its current movement direction and movement angle.  
+"direction" will refer to "pointer movement direction" and "angle" for "pointer movement angle" for this documentation.  
+The pointer can be moving in one of 8 directions: Right, Down, Left, Up, Down-Right, Down-Left, Up-Left, and Up-Right. 
+Direction refers to any of these 8 options.  
+Angle refers to one of two options: cardinal or diagonal.  
+A single instruction determines whether the pointer will run diagonally or cardinally.  
+Direction can change based on certain instructions.  
+
 ## Direction instructions
+
 ### Pointers
-if direction is cardinal:
->	Sets direction to Right
-v	Sets direction to Down
-<	Sets direction to Left
-^	Sets direction to Up
+**`>`**	Sets direction to Right  
+**`v`**	Sets direction to Down  
+**`<`**	Sets direction to Left  
+**`^`**	Sets direction to Up  
+
 ### Mirrors
-/	Reflects across the y = -x axis:
---cardinal--
-From Right, set to Up
-From Up, set to Right
-From Left, set to Down
-From Down, set to Left
---diagonal--
-From Down-Right, set to Up-Left
-From Up-Left, set to Down-Right
-From Down-Left or Up-Right, ignore
-\	Reflects across the y = x axis:
---cardinal--
-From Right, set to Down
-From Down, set to Right
-From Left, set to Up
-From Up, set to Left
---diagonal--
-From Up-Right, set to Down-Left
-From Down-Left, set to Up-Right
-From Down-Right or Up-Left, ignore
-|	Reflects horizontally:
---cardinal--
-From Right, set to Left
-From Left, set to Right
-From Up or Down, ignore
---diagonal--
-From Down-Right, set to Down-Left
-From Down-Left, set to Down-Right
-From Up-Left, set to Up-Right
-From Up-Right, set to Up-Left
-_	Reflects vertically:
---cardinal--
-From Up, bounce Down
-From Down, bounce Up
-From Left or Right, ignore
---diagonal--
-From Down-Right, set to Up-Right
-From Up-Right, set to Down-Right
-From Down-Left, set to Up-Left
-From Up-Left, set to Down-Left
+**`/`**	Reflects across the y = -x axis:
+>--cardinal--  
+>From Right, set to Up  
+>From Up, set to Right  
+>From Left, set to Down  
+>From Down, set to Left  
+>--diagonal--  
+>From Down-Right, set to Up-Left  
+>From Up-Left, set to Down-Right  
+>From Down-Left or Up-Right, ignore  
+**`\`**	Reflects across the y = x axis:  
+>--cardinal--  
+>From Right, set to Down  
+>From Down, set to Right  
+>From Left, set to Up  
+>From Up, set to Left  
+>--diagonal--  
+>From Up-Right, set to Down-Left  
+>From Down-Left, set to Up-Right  
+>From Down-Right or Up-Left, ignore  
+**`|`**	Reflects horizontally:  
+>--cardinal--  
+>From Right, set to Left  
+>From Left, set to Right  
+>From Up or Down, ignore  
+>--diagonal--  
+>From Down-Right, set to Down-Left  
+>From Down-Left, set to Down-Right  
+>From Up-Left, set to Up-Right  
+>From Up-Right, set to Up-Left  
+**`_`**	Reflects vertically:
+>--cardinal--  
+>From Up, bounce Down  
+>From Down, bounce Up  
+>From Left or Right, ignore  
+>--diagonal--  
+>From Down-Right, set to Up-Right  
+>From Up-Right, set to Down-Right  
+>From Down-Left, set to Up-Left  
+>From Up-Left, set to Down-Left  
+
 ### Misc
-y,x	Lane shifts: shifts pointer diagonally (relatively) but does not change direction or angle. Can be used to swap lanes.
-x shifts pointer 45° clockwise
-y shifts pointer 45° counterclockwise
-	Successive lane shift instructions shift the cursor according to the relative direction between the two instruction on the board, but retain the original travel direction.
+**`y,x`**	Lane shifts: shifts pointer diagonally (relatively) but does not change direction or angle. Can be used to swap lanes.  
+>x shifts pointer 45° clockwise  
+>y shifts pointer 45° counterclockwise  
+>Successive lane shift instructions shift the cursor according to the relative direction between the two instruction on the board, but retain the original travel direction.  
 
 ---examples---
 right:
+```
 >>>x>>>
 >>>y>>>
-
+```
 left:
+```
 <<<y<<<
 <<<x<<<
-
+```
 down:
+```
 vv
 vv
 yx
 vv
 vv
-
+```
 diagonal down-left:
+```
     ba
    ba
   yx
  ab
 ab
+```
 (the "b" path travels one cell down after hitting "y", the "a" path goes one cell left after hitting "x", which causes y to be hit again. traveling from x to y tells y that the current direction is "Left" because the y is to the left of the x, which shifts the pointer down-left one tile. since the original direction was down-left, the pointer continues to go down-left)
-
+```
      b
     ba
    ya
   ax
  ab
  b
+```
 (similarly for this instance. x is hit immediately after y)
-
+```
 aabx
  x  x
  x  x
   xx
+```
 (this creates an infinite loop. each x jumps to the next in a clockwise fashion. once reaching the last x, it jumps to the b and continues right since that was the starting direction. the a's are only hit once at the start.)
 
 &	Rotate: Rotates the pointer angle by 45° clockwise.
