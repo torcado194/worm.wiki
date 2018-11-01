@@ -364,14 +364,14 @@ If a teleport happens to land the pointer on an empty line and tries traveling h
 
 The core loop of each step of the program consists of 2 events: execute and move.
 1. Execute
-* Run the instruction under the pointer. If the instruction changes the pointer direction or angle, change that immediately
-* Some instructions cancel the move event. If that is not the case, continue to the Move event. Instructions that cancel the move event include x, y, and \`
+    * Run the instruction under the pointer. If the instruction changes the pointer direction or angle, change that immediately
+    * Some instructions cancel the move event. If that is not the case, continue to the Move event. Instructions that cancel the move event include x, y, and \`
 2. Move
-* Move the pointer to the cell it will land on based on its current position and the direction and angle it is traveling. A "move" in this section means to acknowledge walls/edges but ignore all instructions on the board.
-* If the current cell is not an edge, continue.
-* If the current cell is an edge and the board is in Wall Mode, run the calculation outlined in the Wall Mode section. Continuation only happens once the pointer is on the board.
-* If the next cell is an edge and the board is not in Wall Mode, run the calculation outlined in the Edges section; If traveling diagonally move the pointer in the relatively counterclockwise cardinal direction and wrap if applicable, then move the pointer in the relatively clockwise cardinal direction and wrap if applicable. If moving cardinally, rotate clockwise along the wall.
-* continue back to the Execute event.
+    * Move the pointer to the cell it will land on based on its current position and the direction and angle it is traveling. A "move" in this section means to acknowledge walls/edges but ignore all instructions on the board.
+    * If the current cell is not an edge, continue.
+    * If the current cell is an edge and the board is in Wall Mode, run the calculation outlined in the Wall Mode section. Continuation only happens once the pointer is on the board.
+    * If the next cell is an edge and the board is not in Wall Mode, run the calculation outlined in the Edges section; If traveling diagonally move the pointer in the relatively counterclockwise cardinal direction and wrap if applicable, then move the pointer in the relatively clockwise cardinal direction and wrap if applicable. If moving cardinally, rotate clockwise along the wall.
+    * continue back to the Execute event.
 
 # Tips and tricks
 
